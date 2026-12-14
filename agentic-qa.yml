@@ -1,0 +1,11 @@
+on: repository_dispatch
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          EVENT: ${{ github.event.action }}
+          PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: |
+          echo "Event: $EVENT"
+          echo "$PAYLOAD"
